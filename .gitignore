@@ -1,0 +1,4 @@
+social-dashboard/node_modules/
+.env
+.playwright-mcp/
+package-lock.json
