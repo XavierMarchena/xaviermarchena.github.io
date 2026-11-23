@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Cómo buscar y citar repositorios académicos costarricenses desde tu asistente de IA.">
+	<meta name="author" content="Xavier Marchena">
+	<meta name="theme-color" content="#f3efe7">
+
+	<title>Cómo buscar y citar repositorios académicos costarricenses desde tu asistente de IA — Xavier Marchena</title>
+
+	<link rel="shortcut icon" href="assets/images/gt_favicon.png">
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap">
+
+	<link rel="stylesheet" href="assets/css/modern.css">
+</head>
+
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<nav class="site-nav" aria-label="Primary">
+		<div class="container site-nav__inner">
+			<a class="site-nav__brand" href="index.html">XM<span class="accent">*</span></a>
+
+			<button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+				<span></span><span></span><span></span>
+				<span class="visually-hidden">Menu</span>
+			</button>
+
+			<ul class="site-nav__links" id="primary-menu">
+				<li><a href="index.html#about">About</a></li>
+				<li><a href="index.html#work">Work</a></li>
+				<li><a href="index.html#experience">Experience</a></li>
+				<li><a href="index.html#resume">Résumé</a></li>
+				<li><a href="blog.html">Blog</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<main id="main">
+		<section class="section">
+			<div class="container">
+				<header class="section-head">
+					<p class="section-head__index"><span><b>Blog</b> — Artículo</span><span>Xavier Marchena</span></p>
+					<h1>Cómo buscar y citar repositorios académicos costarricenses desde tu asistente de IA</h1>
+				</header>
+
+				<article class="blog-post reveal">
+					<figure class="blog-post__media" style="margin-bottom:2rem; display:flex; justify-content:center;">
+						<video src="./assets/video/cr_academic_promo_9x16.mp4"
+						       width="360" height="640" autoplay muted loop playsinline controls
+						       aria-label="Promo de mcp-server-cr-academic"
+						       style="max-width:100%; height:auto;"></video>
+					</figure>
+
+					<p>Las tesis y artículos costarricenses están repartidos en varios repositorios institucionales, cada uno con su propio buscador y su propio formato de exportación. <strong>mcp-server-cr-academic</strong> reúne esas fuentes en un solo lugar. Es un servidor del Model Context Protocol (MCP), así que un asistente de IA como Claude Desktop, Claude Code, Cursor, VS Code u opencode puede buscar en estos repositorios, generar citas y descargar PDF abiertos cuando se lo pides en lenguaje natural.</p>
+					<p>Este artículo explica cómo instalarlo y usarlo.</p>
+
+					<h3>Qué incluye</h3>
+					<p>El servidor busca en cinco repositorios: <strong>CONARE</strong>, <strong>UCR</strong>, <strong>BCCR</strong>, <strong>UNA</strong> y <strong>TEC</strong>. UNED está deshabilitado por ahora, porque su repositorio no responde por HTTPS.</p>
+					<p>Ofrece tres herramientas:</p>
+					<ul>
+						<li><strong><code>search_academic_publications</code></strong> busca en títulos, autores, resúmenes y temas.</li>
+						<li><strong><code>format_citation</code></strong> genera una cita en APA7, BibTeX o IEEE.</li>
+						<li><strong><code>download_pdf</code></strong> guarda el PDF abierto de un registro.</li>
+					</ul>
+
+					<h3>Instalación</h3>
+					<p>Necesitas <strong>Node.js 24 o posterior</strong>. El cliente inicia el servidor con <code>npx</code>.</p>
+					<pre><code>{
+  "mcpServers": {
+    "cr-academic": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-cr-academic"]
+    }
+  }
+}</code></pre>
+					<p>Para Claude Code:</p>
+					<pre><code>claude mcp add --transport stdio cr-academic -- npx -y mcp-server-cr-academic</code></pre>
+
+					<h3>Empieza hoy</h3>
+					<p>Instala el paquete desde npm y haz una búsqueda sobre un tema que conozcas bien.</p>
+					<p><strong>Paquete:</strong> <a href="https://www.npmjs.com/package/mcp-server-cr-academic" target="_blank" rel="noopener">https://www.npmjs.com/package/mcp-server-cr-academic</a></p>
+
+
+				</article>
+
+				<p style="margin-top:2rem"><a class="btn" href="blog.html">← Volver al blog</a></p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<p class="footer-flourish" aria-hidden="true">Xavier Marchena</p>
+			<div class="site-footer__bottom">
+				<p>© 2026, Xavier Marchena</p>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/js/main.js" defer></script>
+</body>
+
+</html>
