@@ -1,4 +1,7 @@
 social-dashboard/node_modules/
+social-dashboard/dist/
+social-dashboard/client/dist/
+social-dashboard/data/
 .env
 .playwright-mcp/
 package-lock.json
