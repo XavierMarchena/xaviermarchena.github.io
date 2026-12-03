@@ -9,13 +9,13 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Dark paper mode — easier on eyes for long reads, designer feel */
-  --paper: #0d0d0d;
-  --paper-2: #1a1a1a;
-  --ink: #f0f0f0;
+  --paper: #121212;
+  --paper-2: #1e1e1e;
+  --ink: #e0e0e0;
   --ink-soft: #a0a0a0;
-  --muted: #6b6b6b;
-  --on-ink: #1a1a1a;
-  --on-ink-muted: #4a4a4a;
+  --muted: #888888;
+  --on-ink: #f5f5f5;
+  --on-ink-muted: #666666;
 
   /* Accent — vibrant cyan with purple shift */
   --accent: #00d4aa;
