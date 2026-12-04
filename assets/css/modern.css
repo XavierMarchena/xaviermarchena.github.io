@@ -5,6 +5,79 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   0. Fonts — self-hosted (SIL OFL, via Fontsource) so the site and the
+   visual regression suite never depend on the network
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* --------------------------------------------------------------------------
    1. Tokens
    -------------------------------------------------------------------------- */
 :root {
@@ -13,9 +86,8 @@
   --paper-2: #1e1e1e;
   --ink: #e0e0e0;
   --ink-soft: #a0a0a0;
-  --muted: #888888;
+  --muted: #9b9b9b;
   --on-ink: #f5f5f5;
-  --on-ink-muted: #666666;
 
   /* Accent — vibrant cyan with purple shift */
   --accent: #00d4aa;
@@ -29,8 +101,8 @@
   --brand-light: #ff8c6b;
 
   /* Rules */
-  --hairline: #333333;
-  --edge: #444444;
+  --hairline: #3a3a3a;
+  --edge: #666666;
   --rule: 1px solid var(--ink);
   --hair: 1px solid var(--hairline);
 
@@ -197,7 +269,7 @@ p { margin: 0 0 1.5em; }
   padding: 0.25rem 0.6rem;
   background: rgba(var(--accent-rgb), 0.15);
   color: var(--accent);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -303,21 +375,29 @@ p { margin: 0 0 1.5em; }
 }
 
 .site-nav__links a {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  color: var(--muted);
+  color: #b5b5b5;
   white-space: nowrap;
   transition: color var(--ease) var(--dur);
 }
 
 .site-nav__links a:hover,
-.site-nav__links a.is-active {
+.site-nav__links a.is-active,
+.site-nav__links a[aria-current="page"] {
   color: var(--on-ink);
 }
 
-.site-nav__links a.is-active {
+.site-nav__links a.is-active,
+.site-nav__links a[aria-current="page"] {
   box-shadow: inset 0 -2px 0 var(--accent);
   padding-bottom: 2px;
+}
+
+/* Résumé button inside the nav — sized to fit the 64px bar, still ≥40px tall */
+.site-nav__links .btn {
+  padding: 0.7rem 1.1rem;
+  font-size: 0.85rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -337,7 +417,7 @@ p { margin: 0 0 1.5em; }
   padding: 1rem 0;
   border-bottom: 1px solid var(--hairline);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -362,7 +442,7 @@ p { margin: 0 0 1.5em; }
 
 .masthead__line--outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--on-ink);
+  -webkit-text-stroke: 2px var(--on-ink);
 }
 
 .masthead__grid {
@@ -389,7 +469,7 @@ p { margin: 0 0 1.5em; }
 
 .meta__item dt {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -452,7 +532,7 @@ p { margin: 0 0 1.5em; }
   gap: 0.5rem 1rem;
   margin-bottom: 1.5rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -480,7 +560,7 @@ p { margin: 0 0 1.5em; }
   max-width: 60ch;
   margin: 0;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   line-height: 1.6;
 }
 
@@ -520,7 +600,7 @@ p { margin: 0 0 1.5em; }
 .spec__row dt {
   flex: 0 0 auto;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -601,7 +681,7 @@ p { margin: 0 0 1.5em; }
 }
 
 .plate__desc {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
   margin: 0.75rem 0 0;
 }
@@ -616,7 +696,7 @@ p { margin: 0 0 1.5em; }
 
 .plate__tags li {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--ink-soft);
   background: rgba(var(--accent-rgb), 0.1);
   padding: 0.25rem 0.55rem;
@@ -683,7 +763,7 @@ p { margin: 0 0 1.5em; }
 
 .entry__date {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -713,7 +793,7 @@ p { margin: 0 0 1.5em; }
 
 .entry__env {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   line-height: 1.8;
   color: var(--muted);
   margin: 0 0 1rem;
@@ -746,7 +826,7 @@ p { margin: 0 0 1.5em; }
 
 .entry__team span {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -755,7 +835,7 @@ p { margin: 0 0 1.5em; }
   margin: 0;
   padding: 0 0 0 1.25rem;
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .entry__list li {
@@ -897,7 +977,7 @@ p { margin: 0 0 1.5em; }
   padding: 0.85rem 1rem;
   border-top: 1px solid var(--hairline);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -919,7 +999,7 @@ p { margin: 0 0 1.5em; }
   line-height: 0.9;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px #3a3a3a;
+  -webkit-text-stroke: 1px #4d4d4d;
   overflow-wrap: anywhere;
 }
 
@@ -935,7 +1015,7 @@ p { margin: 0 0 1.5em; }
 }
 
 .site-footer__contact .mono {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -964,7 +1044,7 @@ p { margin: 0 0 1.5em; }
 
 .site-footer h2 {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1161,6 +1241,7 @@ p { margin: 0 0 1.5em; }
   margin: 0 0 0.5rem;
 }
 
+.blog-post h2,
 .blog-post h3 {
   font-size: 1.4rem;
   margin: 2.5rem 0 0.75rem;
@@ -1169,6 +1250,7 @@ p { margin: 0 0 1.5em; }
 .blog-post p {
   margin: 0 0 1rem;
   line-height: 1.8;
+  font-size: 1.0625rem;
   color: var(--ink-soft);
 }
 
@@ -1281,7 +1363,8 @@ p { margin: 0 0 1.5em; }
     color: var(--on-ink);
   }
 
-  .site-nav__links a.is-active {
+  .site-nav__links a.is-active,
+  .site-nav__links a[aria-current="page"] {
     box-shadow: none;
     color: var(--accent);
   }

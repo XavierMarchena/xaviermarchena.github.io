@@ -43,7 +43,7 @@ Latest run: **133 passed, 0 failed**, identical across three consecutive runs. T
 
 ## Known limitations
 
-- Google Fonts are loaded from the network. If a run is offline, text falls back to system fonts and the visual baselines will differ. Run tests with a connection, or regenerate baselines on the machine that runs them.
+- Fonts are self-hosted in `assets/fonts/` (Space Grotesk and IBM Plex Mono, SIL OFL via Fontsource), so runs no longer depend on the network. The older template pages still load assets from CDNs, but they are out of scope.
 - Baselines are rendered on Windows with Chromium. Other operating systems need their own baselines.
 - The older template pages (`about.html`, `single.html`, `sidebar-left.html`, `sidebar-right.html`) use a separate stylesheet and external CDN assets. They are not linked from the live site and are out of scope.
 - The root `playwright-test.js` is superseded by `tests/` and is no longer run.

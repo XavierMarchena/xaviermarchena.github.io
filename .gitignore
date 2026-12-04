@@ -7,3 +7,4 @@ social-dashboard/data/
 package-lock.json
 test-results/
 playwright-report/
+node_modules/

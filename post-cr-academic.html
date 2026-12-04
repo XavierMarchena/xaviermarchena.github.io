@@ -13,10 +13,6 @@
 	<link rel="shortcut icon" href="assets/images/gt_favicon.png">
 	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap">
-
 	<link rel="stylesheet" href="assets/css/modern.css">
 </head>
 
@@ -36,8 +32,8 @@
 				<li><a href="index.html#about">About</a></li>
 				<li><a href="index.html#work">Work</a></li>
 				<li><a href="index.html#experience">Experience</a></li>
-				<li><a href="index.html#resume">Résumé</a></li>
-				<li><a href="blog.html">Blog</a></li>
+				<li><a href="blog.html" aria-current="page">Blog</a></li>
+				<li><a class="btn" href="assets/XavierMarchena-resume.pdf" download>Résumé</a></li>
 			</ul>
 		</div>
 	</nav>
@@ -54,14 +50,14 @@
 					<figure class="blog-post__media">
 						<video src="./assets/video/cr_academic_promo_9x16.mp4"
 						       width="360" height="640" autoplay muted loop playsinline controls
-						       aria-label="Promo de mcp-server-cr-academic"
-						       style="max-width:100%; height:auto;"></video>
+						       aria-label="Promo de mcp-server-cr-academic">
+						</video>
 					</figure>
 
 					<p>Las tesis y artículos costarricenses están repartidos en varios repositorios institucionales, cada uno con su propio buscador y su propio formato de exportación. <strong>mcp-server-cr-academic</strong> reúne esas fuentes en un solo lugar. Es un servidor del Model Context Protocol (MCP), así que un asistente de IA como Claude Desktop, Claude Code, Cursor, VS Code u opencode puede buscar en estos repositorios, generar citas y descargar PDF abiertos cuando se lo pides en lenguaje natural.</p>
 					<p>Este artículo explica cómo instalarlo y usarlo.</p>
 
-					<h3>Qué incluye</h3>
+					<h2>Qué incluye</h2>
 					<p>El servidor busca en cinco repositorios: <strong>CONARE</strong>, <strong>UCR</strong>, <strong>BCCR</strong>, <strong>UNA</strong> y <strong>TEC</strong>. UNED está deshabilitado por ahora, porque su repositorio no responde por HTTPS.</p>
 					<p>Ofrece tres herramientas:</p>
 					<ul>
@@ -70,7 +66,7 @@
 						<li><strong><code>download_pdf</code></strong> guarda en una carpeta local el PDF abierto de un registro y muestra la ruta del archivo, su tamaño y su suma de verificación.</li>
 					</ul>
 
-					<h3>Instalación</h3>
+					<h2>Instalación</h2>
 					<p>Necesitas <strong>Node.js 24 o posterior</strong>. No hace falta instalar nada más de antemano, porque el cliente inicia el servidor con <code>npx</code>.</p>
 					<p>Para <strong>Claude Desktop</strong>, agrega esto a <code>claude_desktop_config.json</code>:</p>
 					<pre><code>{
@@ -86,25 +82,25 @@
 					<p>Cursor, VS Code y opencode tienen configuraciones similares, que aparecen en el README del paquete en npm.</p>
 					<p>Reinicia tu cliente después de guardar la configuración.</p>
 
-					<h3>Tu primera búsqueda</h3>
+					<h2>Tu primera búsqueda</h2>
 					<p>Pregunta en lenguaje natural:</p>
 					<blockquote>"Busca tesis de la UCR de los últimos cinco años sobre aprendizaje automático."</blockquote>
 					<p>El asistente convierte tu pregunta en términos de búsqueda, consulta los repositorios y devuelve una lista ordenada del más reciente al más antiguo. Cada resultado indica si hay PDF disponible (<code>has_pdf</code>). Algunos registros solo tienen metadatos, y el servidor lo informa para que sepas dónde está el texto completo.</p>
 					<p><strong>La primera búsqueda tarda más.</strong> El servidor carga todos los repositorios habilitados al iniciarse, y la primera carga de UNA puede tardar varios minutos. Las búsquedas posteriores usan la caché, que dura 24 horas por defecto. Si vas a trabajar con la herramienta, haz una búsqueda al inicio de tu sesión.</p>
 
-					<h3>Cómo citar una fuente</h3>
+					<h2>Cómo citar una fuente</h2>
 					<p>Cuando tengas resultados, pide la cita:</p>
 					<blockquote>"Dame la cita APA7 del segundo resultado."</blockquote>
 					<p>Para BibTeX o IEEE, indica el estilo. Las citas dependen de los metadatos que publica cada repositorio, así que revisa nombres y fechas antes de usarlas. Los nombres con varios nombres de pila o con partículas, como "d.", pueden quedar mal formateados.</p>
 					<p>Ten en cuenta que <code>format_citation</code> trabaja con los resultados de la sesión actual. Si reinicias el servidor, vuelve a hacer la búsqueda primero.</p>
 
-					<h3>Cómo descargar un PDF</h3>
+					<h2>Cómo descargar un PDF</h2>
 					<p>Para guardar una copia abierta, indica el handle de un resultado:</p>
 					<blockquote>"Descarga el PDF del handle 20.500.14951/3427 en una carpeta llamada tesis/UCR."</blockquote>
 					<p>Los archivos se guardan en <code>~/cr-academic-downloads</code> por defecto. Puedes cambiar esta ubicación con la variable <code>CR_ACADEMIC_DOWNLOAD_DIR</code>. La herramienta no puede escribir fuera de esa carpeta, y limita cada descarga a 100 MB.</p>
 					<p>El servidor descarga solo los archivos que el repositorio pone a disposición pública. No evade inicios de sesión ni muros de pago. Algunos registros de CONARE enlazan al artículo en lugar de alojar el PDF. En esos casos, el servidor busca una copia abierta a través del DOI, de OpenAlex o de la página enlazada. Si no encuentra ninguna, informa del error y te da el enlace. Las copias abiertas pueden ser preprints u otras versiones de la obra, así que siempre compáralas con la fuente publicada.</p>
 
-					<h3>Consejos prácticos</h3>
+					<h2>Consejos prácticos</h2>
 					<ul>
 						<li><strong>Sé específico.</strong> Las búsquedas coinciden con todas las palabras que quedan después de quitar las palabras vacías, así que "tesis de Paola Aguero sobre nublados" busca "Paola", "Aguero" y "nublados". Suele funcionar mejor usar pocas palabras, pero muy distintivas.</li>
 						<li><strong>Limita los repositorios</strong> cuando sepas dónde está alojado un trabajo. Por ejemplo, pide solo UCR.</li>
@@ -112,7 +108,7 @@
 						<li><strong>Revisa la política de IA de tu institución</strong> antes de usar estas herramientas en trabajos del curso o en una tesis.</li>
 					</ul>
 
-					<h3>Limitaciones actuales</h3>
+					<h2>Limitaciones actuales</h2>
 					<ul>
 						<li>UNED está deshabilitado en esta versión.</li>
 						<li>Los resultados de búsqueda y las citas se guardan en memoria, y se borran al reiniciar el servidor.</li>
@@ -120,7 +116,7 @@
 						<li>Se requiere Node.js 24 o posterior.</li>
 					</ul>
 
-					<h3>Empieza hoy</h3>
+					<h2>Empieza hoy</h2>
 					<p>Instala el paquete desde npm, configura tu cliente y haz una búsqueda sobre un tema que conozcas bien, para poder juzgar los resultados. Tus comentarios son bienvenidos, sobre todo sobre qué repositorios o formatos de cita te serían más útiles.</p>
 					<p><strong>Paquete:</strong> <a href="https://www.npmjs.com/package/mcp-server-cr-academic" target="_blank" rel="noopener">https://www.npmjs.com/package/mcp-server-cr-academic</a></p>
 				</article>
