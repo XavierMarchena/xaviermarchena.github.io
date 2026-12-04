@@ -52,7 +52,7 @@
 
     // Reset state when resizing up to desktop
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 768) closeMenu();
+      if (window.innerWidth > 960) closeMenu();
     });
   }
 

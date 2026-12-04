@@ -1,0 +1,13 @@
+{
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots",
+    "test:report": "playwright show-report"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
