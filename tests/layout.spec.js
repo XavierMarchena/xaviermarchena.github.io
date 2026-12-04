@@ -211,3 +211,34 @@ test.describe('scroll reveal', () => {
     await expect(page.locator('.reveal:not(.is-visible)')).toHaveCount(0);
   });
 });
+
+// Regression: a preview video that never plays renders as a frozen frame or an
+// empty box, and masking videos in the visual suite hides exactly this bug.
+// These bypass openPage()/settle() — settle() pauses every video after loading,
+// which would mask the very behaviour under test.
+test.describe('media playback', () => {
+  const playing = (locator) =>
+    expect.poll(() => locator.evaluate((v) => !v.paused && v.currentTime > 0), { timeout: 10000 });
+  const paused = (locator) =>
+    expect.poll(() => locator.evaluate((v) => v.paused), { timeout: 10000 });
+
+  test('blog promo video has a poster and plays while in view', async ({ page }) => {
+    await page.goto('/blog.html', { waitUntil: 'load' });
+    const video = page.locator('.blog-card__media video');
+    await expect(video).toHaveAttribute('poster', /\.jpg$/);
+    await playing(video).toBe(true);
+
+    // It must also stop when it no longer intersects the viewport. The blog page
+    // is too short for scrolling to fully hide the video at any viewport, so
+    // take it out of the layout to produce a real intersection change.
+    await page.addStyleTag({ content: '.blog-card__media { display: none; }' });
+    await paused(video).toBe(true);
+  });
+
+  test('project preview videos play while in view', async ({ page }) => {
+    await page.goto('/index.html', { waitUntil: 'load' });
+    const video = page.locator('.plate__media video').first();
+    await video.scrollIntoViewIfNeeded();
+    await playing(video).toBe(true);
+  });
+});

@@ -34,6 +34,7 @@ Run the suite with `npm test`. Refresh baselines after an intentional design cha
 - All images load; buttons are at least 40px tall
 - Navigation: drawer opens, closes with Escape, closes on link choice, anchors land below the nav
 - Scroll reveal runs when content enters the viewport
+- Media: preview videos play while in view and pause offscreen; the blog promo ships a poster frame
 
 **Visual (`tests/visual.spec.js`)**: full-page baselines for all three pages at three widths, component baselines for each homepage section, and the open mobile menu. Videos are masked because their frames change.
 

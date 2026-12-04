@@ -136,13 +136,14 @@
   }
 
   /* ----------------------------------------------------------------------
-     Project previews — muted loops play while in view, pause offscreen.
+     Project previews and the blog promo — muted loops play while in view,
+     pause offscreen.
 
      These are content previews (equivalent to the animated GIFs the site
      previously shipped), so they are not gated behind prefers-reduced-motion;
      that preference still governs the reveal/transition animations above.
      ---------------------------------------------------------------------- */
-  var previews = document.querySelectorAll(".plate__media video");
+  var previews = document.querySelectorAll(".plate__media video, .blog-card__media video");
 
   if (previews.length && "IntersectionObserver" in window) {
     var player = new IntersectionObserver(
