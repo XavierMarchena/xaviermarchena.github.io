@@ -151,6 +151,21 @@ test.describe('portrait', () => {
     expect(
       await img.evaluate((el) => el.complete && el.naturalWidth > 0 && el.naturalHeight > 0)
     ).toBe(true);
+
+    // Full colour (no grayscale filter) and a round crop, with no caption text.
+    const style = await img.evaluate((el) => {
+      const fig = el.closest('.masthead__portrait');
+      return {
+        filter: getComputedStyle(el).filter,
+        radius: getComputedStyle(fig).borderRadius,
+        square: Math.abs(fig.getBoundingClientRect().width - fig.getBoundingClientRect().height) < 2,
+        caption: fig.textContent.trim(),
+      };
+    });
+    expect(style.filter).toBe('none');
+    expect(style.radius).toBe('50%');
+    expect(style.square).toBe(true);
+    expect(style.caption).toBe('');
   });
 });
 

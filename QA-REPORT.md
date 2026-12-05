@@ -45,7 +45,7 @@ Latest run: **151 passed, 0 failed**. The 8 skipped tests are navigation checks 
 
 ## Design notes
 
-- The portrait (`assets/images/xavier_marchena_portrait.jpeg`) appears once, in the masthead hero: a monochrome 4:5 crop in a hairline frame with a mono caption. It stacks below the name below 800px and the caption stacks below 560px.
+- The portrait (`assets/images/xavier_marchena_portrait.jpeg`) appears once, in the masthead hero: a full-colour, circular crop with a hairline ring and no caption. It stacks below the name below 800px and shrinks below 560px.
 
 ## Known limitations
 

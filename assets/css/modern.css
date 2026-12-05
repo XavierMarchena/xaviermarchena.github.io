@@ -444,32 +444,23 @@ p { margin: 0 0 1.5em; }
   letter-spacing: -0.035em;
 }
 
-/* The one portrait on the site: a monochrome, hairline-framed crop that sits
-   in the empty half of the masthead instead of competing with the name. */
+/* The one portrait on the site: a round, hairline-ringed crop in full colour
+   that sits in the empty half of the masthead instead of competing with the
+   name. */
 .masthead__portrait {
   margin: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   border: 1px solid var(--hairline);
-  padding: 0.5rem;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
 .masthead__portrait img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 22%;
-  filter: grayscale(100%) contrast(1.06);
-}
-
-.masthead__portrait figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  object-position: 50% 20%;
 }
 
 .masthead__line {
@@ -1508,11 +1499,6 @@ p { margin: 0 0 1.5em; }
 
   .masthead__portrait {
     max-width: 240px;
-  }
-
-  .masthead__portrait figcaption {
-    flex-direction: column;
-    gap: 0.15rem;
   }
 
   .masthead__meta {
