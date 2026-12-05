@@ -118,6 +118,11 @@
       el.classList.add("is-visible");
     });
   } else {
+    // threshold 0: reveal as soon as the element enters the reading band
+    // (the -10% rootMargin provides the delay). A percentage threshold is
+    // wrong for tall blocks — a 4300px article at threshold 0.1 needs 430px
+    // inside a root that is only ~810px tall, so it never fired at load and
+    // the article stayed at opacity 0.
     var revealer = new IntersectionObserver(
       function (entries, observer) {
         entries.forEach(function (entry) {
@@ -127,7 +132,7 @@
           }
         });
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+      { rootMargin: "0px 0px -10% 0px", threshold: 0 }
     );
 
     revealables.forEach(function (el) {

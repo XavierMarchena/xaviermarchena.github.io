@@ -210,6 +210,31 @@ test.describe('scroll reveal', () => {
     }
     await expect(page.locator('.reveal:not(.is-visible)')).toHaveCount(0);
   });
+
+  // A reveal block already inside the first screen must show without any
+  // scrolling: a percentage threshold can never be met by an element much
+  // taller than the viewport (the 4300px article stayed at opacity 0).
+  for (const pageInfo of PAGES) {
+    test(`first-screen reveals show on ${pageInfo.name} without scrolling`, async ({ page }) => {
+      await page.goto(pageInfo.path, { waitUntil: 'load' });
+      await expect
+        .poll(
+          () =>
+            page.evaluate(() => {
+              const firstScreen = Array.from(document.querySelectorAll('.reveal')).filter((el) => {
+                const r = el.getBoundingClientRect();
+                return r.top < window.innerHeight * 0.9 && r.bottom > 0;
+              });
+              return (
+                firstScreen.length === 0 ||
+                firstScreen.every((el) => el.classList.contains('is-visible'))
+              );
+            }),
+          { timeout: 5000 }
+        )
+        .toBe(true);
+    });
+  }
 });
 
 // Regression: a preview video that never plays renders as a frozen frame or an
