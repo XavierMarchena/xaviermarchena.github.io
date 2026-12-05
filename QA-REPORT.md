@@ -32,6 +32,7 @@ Run the suite with `npm test`. Refresh baselines after an intentional design cha
 - Masthead bar and subpage headings clear the fixed nav
 - SVG icons are icon-sized; text is at least 11px
 - All images load; buttons are at least 40px tall
+- The portrait appears exactly once, in the hero, with alt text and a decoded image
 - Navigation: drawer opens, closes with Escape, closes on link choice, anchors land below the nav
 - Scroll reveal runs when content enters the viewport, and first-screen blocks become visible on every page without scrolling
 - Media: preview videos play while in view and pause offscreen; the blog promo ships a poster frame
@@ -40,7 +41,11 @@ Run the suite with `npm test`. Refresh baselines after an intentional design cha
 
 ## Result
 
-Latest run: **133 passed, 0 failed**, identical across three consecutive runs. The 8 skipped tests are navigation checks that only apply at one viewport width.
+Latest run: **151 passed, 0 failed**. The 8 skipped tests are navigation checks that only apply at one viewport width.
+
+## Design notes
+
+- The portrait (`assets/images/xavier_marchena_portrait.jpeg`) appears once, in the masthead hero: a monochrome 4:5 crop in a hairline frame with a mono caption. It stacks below the name below 800px and the caption stacks below 560px.
 
 ## Known limitations
 

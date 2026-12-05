@@ -139,6 +139,21 @@ for (const pageInfo of PAGES) {
   });
 }
 
+test.describe('portrait', () => {
+  test('appears once, in the hero, with alt text and a decoded image', async ({ page }) => {
+    await openPage(page, '/index.html');
+
+    const imgs = page.locator('img[src="assets/images/xavier_marchena_portrait.jpeg"]');
+    await expect(imgs).toHaveCount(1);
+    const img = imgs.first();
+    await expect(img).toHaveAttribute('alt', 'Portrait of Xavier Marchena');
+    expect(await img.evaluate((el) => !!el.closest('.masthead__hero'))).toBe(true);
+    expect(
+      await img.evaluate((el) => el.complete && el.naturalWidth > 0 && el.naturalHeight > 0)
+    ).toBe(true);
+  });
+});
+
 test.describe('navigation', () => {
   test('primary links are visible on wide screens and the toggle is hidden', async ({ page }) => {
     await openPage(page, '/index.html');
