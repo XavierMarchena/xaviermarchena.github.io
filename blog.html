@@ -6,16 +6,12 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="Blog de Xavier Marchena — artículos personales sobre tecnología, QA, automatización y desarrollo.">
 	<meta name="author" content="Xavier Marchena">
-	<meta name="theme-color" content="#f3efe7">
+	<meta name="theme-color" content="#121212">
 
 	<title>Blog — Xavier Marchena</title>
 
 	<link rel="shortcut icon" href="assets/images/gt_favicon.png">
 	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap">
 
 	<link rel="stylesheet" href="assets/css/modern.css">
 </head>
@@ -36,33 +32,35 @@
 				<li><a href="index.html#about">About</a></li>
 				<li><a href="index.html#work">Work</a></li>
 				<li><a href="index.html#experience">Experience</a></li>
-				<li><a href="index.html#resume">Résumé</a></li>
 				<li><a href="blog.html" aria-current="page">Blog</a></li>
+				<li><a class="btn" href="assets/XavierMarchena-resume.pdf" download>Résumé</a></li>
 			</ul>
 		</div>
 	</nav>
 
 	<main id="main">
-		<section class="section" id="blog">
+		<section class="section section--top" id="blog">
 			<div class="container">
 				<header class="section-head">
 					<p class="section-head__index"><span><b>Blog</b> — Artículos personales</span><span>Xavier Marchena</span></p>
-					<h1 style="font-size: clamp(2.5rem, 6vw, 4.5rem);">Blog</h1>
+					<h1>Blog</h1>
 					<p class="section-head__intro">Artículos personales sobre tecnología, QA, automatización y desarrollo.</p>
 				</header>
 
-				<div class="blog-grid" style="display:grid; gap:2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+				<div class="blog-grid">
 					<!-- Blog post card -->
-					<article class="blog-card reveal" style="border:1px solid var(--ink); padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
-						<figure style="margin:0; display:flex; justify-content:center;">
+					<article class="blog-card reveal">
+						<figure class="blog-card__media">
 							<video src="./assets/video/cr_academic_promo_9x16.mp4"
+							       poster="assets/images/cr_academic_promo-poster.jpg"
 							       width="360" height="640" muted loop playsinline
-							       aria-label="Promo de mcp-server-cr-academic"
-							       style="max-width:100%; height:auto; border:1px solid var(--ink);"></video>
+							       aria-label="Promo de mcp-server-cr-academic"></video>
 						</figure>
-						<h2 style="font-size:1.5rem; line-height:1.2; margin:0;">Cómo buscar y citar repositorios académicos costarricenses desde tu asistente de IA</h2>
-						<p style="margin:0; opacity:0.8;">Las tesis y artículos costarricenses están repartidos en varios repositorios institucionales. mcp-server-cr-academic los reúne en un solo lugar.</p>
-						<a class="btn btn--solid" href="post-cr-academic.html" style="align-self:flex-start; margin-top:auto;">Leer artículo →</a>
+						<div>
+							<h2 class="blog-card__title">Cómo buscar y citar repositorios académicos costarricenses desde tu asistente de IA</h2>
+							<p class="blog-card__text">Las tesis y artículos costarricenses están repartidos en varios repositorios institucionales. mcp-server-cr-academic los reúne en un solo lugar.</p>
+							<a class="btn btn--solid" href="post-cr-academic.html">Leer artículo →</a>
+						</div>
 					</article>
 					<!-- Add more blog cards here -->
 				</div>

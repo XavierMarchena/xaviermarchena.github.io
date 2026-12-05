@@ -6,17 +6,14 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="Xavier Marchena — QA Lead, Senior Test Automation Engineer and Full Stack Developer based in Costa Rica. 9+ years designing test automation frameworks and shipping full-stack products.">
 	<meta name="author" content="Xavier Marchena">
-	<meta name="theme-color" content="#f3efe7">
+	<meta name="theme-color" content="#121212">
 
 	<title>Xavier Marchena — QA Lead &amp; Test Automation Engineer</title>
 
 	<link rel="shortcut icon" href="assets/images/gt_favicon.png">
 	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
-	<!-- Fonts: Space Grotesk (display) + IBM Plex Mono (meta) -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap">
+	<!-- Fonts: Space Grotesk (display) + IBM Plex Mono (meta), self-hosted in assets/fonts -->
 
 	<!-- Custom styles -->
 	<link rel="stylesheet" href="assets/css/modern.css">
@@ -43,10 +40,8 @@
 				<li><a href="#about">About</a></li>
 				<li><a href="#work">Work</a></li>
 				<li><a href="#experience">Experience</a></li>
-				<li><a href="#resume">Résumé</a></li>
-				<li><a href="#education">Education</a></li>
-				<li><a href="#certifications">Certifications</a></li>
 				<li><a href="blog.html">Blog</a></li>
+				<li><a class="btn" href="./assets/XavierMarchena-resume.pdf" download>Résumé</a></li>
 			</ul>
 		</div>
 	</nav>
@@ -62,10 +57,18 @@
 				<span>San José, Costa Rica</span>
 			</div>
 
-			<h1 class="masthead__name">
-				<span class="masthead__line">Xavier</span>
-				<span class="masthead__line masthead__line--outline">Marchena</span>
-			</h1>
+			<div class="masthead__hero">
+				<h1 class="masthead__name">
+					<span class="masthead__line">Xavier</span>
+					<span class="masthead__line masthead__line--outline">Marchena</span>
+				</h1>
+
+				<figure class="masthead__portrait">
+					<img src="assets/images/xavier_marchena_portrait.jpeg"
+					     alt="Portrait of Xavier Marchena"
+					     width="1146" height="1600" fetchpriority="high">
+				</figure>
+			</div>
 
 			<div class="masthead__grid">
 				<dl class="masthead__meta">
@@ -134,18 +137,16 @@
 				<div class="about__grid">
 					<div class="about__body reveal">
 						<p>
-							I'm a versatile technology professional with 9+ years of experience spanning QA
-							leadership, test automation, and full-stack development. As QA Lead I oversee
-							quality assurance for complex cloud migrations and event-driven architectures,
-							architecting robust testing frameworks across multiple languages
-							(C#, TypeScript, Python, Ruby, Java).
+							I'm a versatile technology professional with 9+ years across QA leadership,
+							test automation and full-stack development. As QA Lead I own quality
+							assurance for complex cloud migrations and event-driven architectures,
+							designing test frameworks in C#, TypeScript, Python, Ruby and Java.
 						</p>
 						<p>
-							I maintain strong full-stack development capabilities with modern frontend
-							(Angular, React, Next.js) and backend (Node.js, .NET, Flask, Python)
-							technologies, and I'm ISTQB-certified with a track record of leading distributed
-							teams, implementing CI/CD practices, and delivering scalable solutions from
-							concept to production.
+							I stay hands-on across the stack — Angular, React and Next.js on the
+							frontend, Node.js, .NET, Flask and Python on the backend — and I'm
+							ISTQB-certified, with a track record of leading distributed teams and
+							delivering scalable solutions from concept to production.
 						</p>
 					</div>
 
@@ -267,7 +268,7 @@
 				<header class="section-head">
 					<p class="section-head__index"><span><b>03</b> — Experience</span><span>2018 — Present</span></p>
 					<h2 id="experience-title">Professional experience</h2>
-					<p class="section-head__intro">A decade of quality engineering and full-stack delivery.</p>
+					<p class="section-head__intro">Quality engineering and full-stack delivery since 2018.</p>
 				</header>
 
 				<div class="entries">
@@ -288,15 +289,14 @@
 							</p>
 							<p class="entry__env">
 								<b>Environment</b>
-								C# <i>·</i> .NET <i>·</i> xUnit.net <i>·</i> GitHub <i>·</i> AWS <i>·</i>
-								Terraform <i>·</i> Azure DevOps <i>·</i> Playwright <i>·</i> Cypress <i>·</i>
-								JMeter <i>·</i> Datadog <i>·</i> SQS <i>·</i> Kafka <i>·</i> NuGet
+								C# <i>·</i> .NET <i>·</i> Playwright <i>·</i> Cypress <i>·</i>
+								JMeter <i>·</i> AWS <i>·</i> SQS <i>·</i> Kafka
 							</p>
 							<ul class="entry__list">
-								<li>Lead comprehensive QA strategy across the platform evolution team, overseeing the entire testing pyramid — Unit, Contract, Integration, E2E, Synthetic and Performance testing — for event-driven architecture.</li>
-								<li>Architect testing strategies for distributed systems with event streaming, ensuring data integrity and message-flow validation across SQS and Kafka streams consumed by downstream teams (OCR, Search, Navigation).</li>
-								<li>Coordinate testing efforts for multiple API domains (Metadata, Content, Accounts) and event processors/publishers, ensuring seamless integration across the microservices architecture.</li>
-								<li>Partner with engineering managers and lead developers to continuously refine test strategies aligned with cloud migration initiatives, architectural changes and business priorities.</li>
+								<li>Own QA strategy across the platform evolution team — unit, contract, integration, E2E, synthetic and performance testing for the event-driven architecture.</li>
+								<li>Architect testing for distributed event streaming, validating data integrity and message flow across SQS and Kafka streams consumed by OCR, Search and Navigation teams.</li>
+								<li>Coordinate testing across multiple API domains (Metadata, Content, Accounts) and event processors/publishers.</li>
+								<li>Partner with engineering managers and lead developers to keep test strategies aligned with cloud migration and business priorities.</li>
 								<li>Mentor QA engineers on event-driven testing patterns, message-queue validation and distributed-system quality assurance.</li>
 							</ul>
 						</div>
@@ -314,27 +314,25 @@
 							<p class="entry__team">Modernization Team <span>Aug 2022 — Jul 2024</span></p>
 							<p class="entry__env">
 								<b>Environment</b>
-								C# <i>·</i> .NET <i>·</i> xUnit.net <i>·</i> Azure B2C <i>·</i>
-								GitHub Copilot <i>·</i> Terraform <i>·</i> Azure DevOps <i>·</i>
-								Selenium <i>·</i> Cypress <i>·</i> NuGet
+								C# <i>·</i> .NET <i>·</i> xUnit <i>·</i> Selenium <i>·</i>
+								Cypress <i>·</i> Terraform <i>·</i> Azure DevOps <i>·</i> NuGet
 							</p>
 							<ul class="entry__list">
-								<li>Architected and developed three distinct test automation frameworks supporting the monolith-to-microservices modernization: an E2E framework (C#, Selenium, FluentAssertions), an Integration/API framework (xUnit, C#) and a frontend framework (Cypress for React).</li>
-								<li>Designed and implemented a comprehensive Testing SDK with reusable client methods for API testing, packaged as a NuGet library for seamless integration across testing environments.</li>
-								<li>Collaborated with distributed remote teams to strategically plan and execute the refactoring initiative, ensuring quality gates throughout the migration.</li>
+								<li>Architected three test automation frameworks for the modernization: E2E (C#, Selenium), integration/API (xUnit) and frontend (Cypress for React).</li>
+								<li>Built a reusable Testing SDK of API client methods, packaged as a NuGet library used across testing environments.</li>
+								<li>Planned and executed the refactoring initiative with distributed teams, enforcing quality gates throughout the migration.</li>
 							</ul>
 
 							<p class="entry__team">Organizers Team <span>Jul 2022 — Aug 2023</span></p>
 							<p class="entry__env">
 								<b>Environment</b>
-								C# <i>·</i> .NET <i>·</i> xUnit.net <i>·</i> MS SQL Server <i>·</i>
-								Azure DevOps <i>·</i> Fiddler <i>·</i> PowerShell <i>·</i>
-								TestStack.White <i>·</i> FlaUI
+								C# <i>·</i> .NET <i>·</i> MS SQL Server <i>·</i> Azure DevOps <i>·</i>
+								Fiddler <i>·</i> PowerShell <i>·</i> FlaUI
 							</p>
 							<ul class="entry__list">
-								<li>Conducted comprehensive manual testing while collaborating closely with development teams to ensure timely test-case creation aligned with software requirements.</li>
-								<li>Developed and maintained detailed test plans, test cases and test suites within Azure DevOps, ensuring thorough coverage for each sprint.</li>
-								<li>Used Fiddler for API traffic monitoring and analysis, simulating error responses to validate application error-handling capabilities.</li>
+								<li>Tested each sprint alongside development teams, keeping test cases aligned with requirements.</li>
+								<li>Maintained test plans, cases and suites in Azure DevOps for full sprint coverage.</li>
+								<li>Monitored API traffic with Fiddler and simulated error responses to validate error handling.</li>
 							</ul>
 						</div>
 					</article>
@@ -349,17 +347,16 @@
 							<h3>RGT Global <span class="sep">/</span> <span class="role">Full Stack Developer</span></h3>
 							<p class="entry__env">
 								<b>Environment</b>
-								Python <i>·</i> Angular <i>·</i> Ionic <i>·</i> Flask <i>·</i> MySQL <i>·</i>
-								MongoDB <i>·</i> Redis <i>·</i> Celery <i>·</i> Docker <i>·</i>
-								SocketIO <i>·</i> NumPy <i>·</i> Pandas
+								Python <i>·</i> Angular <i>·</i> Ionic <i>·</i> Flask <i>·</i>
+								Docker <i>·</i> MongoDB <i>·</i> Redis <i>·</i> Celery
 							</p>
 							<ul class="entry__list">
-								<li>Architected a scalable microservices-based Reports API using Python, Flask, NumPy and Pandas in Docker containers, implementing data aggregation and analysis for business-intelligence reporting.</li>
-								<li>Built a cross-platform mobile application with Ionic and Angular, implementing responsive UI/UX patterns across iOS, Android and web.</li>
-								<li>Designed a secure payment-processing system integrated with multiple gateways (Stripe, PayPal), incorporating PCI compliance standards and transaction-validation logic.</li>
-								<li>Developed a full-stack real-time betting-game proof of concept with WebSocket communication (SocketIO): Angular frontend, Python backend and MongoDB persistence.</li>
-								<li>Implemented asynchronous task processing using Celery with a Redis message broker for background jobs, improving responsiveness for high-volume operations.</li>
-								<li>Performed advanced data analysis and ETL with NumPy and Pandas, creating automated reporting pipelines that provided actionable business insights.</li>
+								<li>Built a microservices Reports API (Python, Flask, NumPy, Pandas) in Docker for business-intelligence data aggregation.</li>
+								<li>Built a cross-platform mobile app with Ionic and Angular for iOS, Android and web.</li>
+								<li>Designed a PCI-compliant payment system integrating Stripe and PayPal with transaction validation.</li>
+								<li>Developed a real-time betting-game proof of concept over SocketIO: Angular frontend, Python backend, MongoDB.</li>
+								<li>Ran background jobs with Celery and a Redis broker to keep high-volume operations responsive.</li>
+								<li>Automated ETL and reporting pipelines with NumPy and Pandas for actionable business insights.</li>
 							</ul>
 						</div>
 					</article>
@@ -378,12 +375,12 @@
 								LibreOffice SDK <i>·</i> Shell Script <i>·</i> Batch Script <i>·</i> Git
 							</p>
 							<ul class="entry__list">
-								<li>Led R&amp;D initiatives focused on Free and Open Source Software (FOSS), evaluating technologies and implementing systems to reduce software-licensing costs for university operations.</li>
-								<li>Developed a custom Java extension for the LibreOffice SDK with automation features and custom functionality that improved document-processing efficiency for administrative staff.</li>
-								<li>Architected and maintained the WordPress-based institutional website — custom themes and plugins — with a Docker-based environment for development, staging and production consistency.</li>
-								<li>Designed a cross-platform installer in Java with platform-detection logic and automated deployment scripts (Shell for Linux/macOS, Batch for Windows).</li>
-								<li>Created comprehensive technical documentation and training materials, delivering hands-on sessions to university staff to drive adoption of new tools.</li>
-								<li>Collaborated with university departments to identify workflow inefficiencies, developing automation solutions that reduced manual processes.</li>
+								<li>Led FOSS research and development, evaluating technologies and systems to reduce software-licensing costs for university operations.</li>
+								<li>Developed a Java extension for the LibreOffice SDK with automation features that sped up administrative document processing.</li>
+								<li>Built and maintained the WordPress institutional site — custom themes and plugins — with Docker across development, staging and production.</li>
+								<li>Designed a cross-platform Java installer with platform detection and Shell/Batch deployment scripts.</li>
+								<li>Wrote technical documentation and ran hands-on training sessions to drive adoption of new tools.</li>
+								<li>Worked with university departments to automate workflows and cut manual processes.</li>
 							</ul>
 						</div>
 					</article>
@@ -518,6 +515,8 @@
 						<li><a href="#work">Recent works</a></li>
 						<li><a href="#experience">Experience</a></li>
 						<li><a href="#resume">Résumé</a></li>
+						<li><a href="#education">Education</a></li>
+						<li><a href="#certifications">Certifications</a></li>
 					</ul>
 				</div>
 			</div>

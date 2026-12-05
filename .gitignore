@@ -5,3 +5,6 @@ social-dashboard/data/
 .env
 .playwright-mcp/
 package-lock.json
+test-results/
+playwright-report/
+node_modules/
