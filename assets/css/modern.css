@@ -1346,6 +1346,69 @@ p { margin: 0 0 1.5em; }
 }
 
 /* --------------------------------------------------------------------------
+   Centered reading column — scoped to the article subpage (body.page-post)
+   so the home page and the blog index keep their left-aligned layout.
+   -------------------------------------------------------------------------- */
+
+.page-post .section-head {
+  text-align: center;
+}
+
+.page-post .section-head__index {
+  justify-content: center;
+}
+
+.page-post .section-head h1,
+.page-post .section-head h2,
+.page-post .section-head__intro {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-post .blog-post {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.page-post .blog-post ul,
+.page-post .blog-post ol {
+  list-style-position: inside;
+  padding-left: 0;
+}
+
+.page-post .blog-post__media video {
+  /* `img, video` are display:block, so text-align cannot centre them. */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-post .blog-post blockquote {
+  max-width: 46ch;
+  margin: 1.5rem auto;
+}
+
+.page-post .blog-post pre {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  /* Code stays left-aligned even though the column is centred. */
+  text-align: left;
+}
+
+.page-post .blog-post__back {
+  text-align: center;
+}
+
+.page-post .footer-flourish {
+  text-align: center;
+}
+
+.page-post .site-footer__bottom {
+  justify-content: center;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
    13. Responsive
    -------------------------------------------------------------------------- */
 

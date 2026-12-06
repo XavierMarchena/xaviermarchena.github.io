@@ -139,6 +139,73 @@ for (const pageInfo of PAGES) {
   });
 }
 
+// The article subpage is a centred reading column: text must be centre-aligned
+// and every block must sit on the container's centre line.
+test.describe('article centering', () => {
+  test.beforeEach(async ({ page }) => {
+    await openPage(page, '/post-cr-academic.html');
+  });
+
+  test('article text is centre-aligned', async ({ page }) => {
+    const offenders = await page.evaluate(() => {
+      const selectors = [
+        '.section-head__index',
+        '.section-head h1',
+        '.blog-post p',
+        '.blog-post h2',
+        '.blog-post li',
+        '.blog-post blockquote',
+        '.blog-post__back',
+        '.footer-flourish',
+      ];
+      return selectors.filter((sel) => {
+        const el = document.querySelector(sel);
+        return !el || getComputedStyle(el).textAlign !== 'center';
+      });
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  test('article blocks sit on the centre line', async ({ page }) => {
+    const offenders = await page.evaluate(() => {
+      const selectors = [
+        '.section-head h1',
+        '.blog-post',
+        '.blog-post__media video',
+        '.blog-post blockquote',
+        '.blog-post pre',
+        '.blog-post__back .btn',
+        '.footer-flourish',
+        '.site-footer__bottom p',
+      ];
+      const out = [];
+      for (const sel of selectors) {
+        const el = document.querySelector(sel);
+        if (!el) {
+          out.push(`${sel} missing`);
+          continue;
+        }
+        const r = el.getBoundingClientRect();
+        const p = el.parentElement.getBoundingClientRect();
+        const delta = Math.abs((r.left + r.right) / 2 - (p.left + p.right) / 2);
+        if (delta > 2) out.push(`${sel} off centre by ${Math.round(delta)}px`);
+      }
+      return out;
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  test('code blocks stay left-aligned', async ({ page }) => {
+    const alignments = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.blog-post pre')).map(
+        (el) => getComputedStyle(el).textAlign
+      )
+    );
+    expect(alignments.length).toBeGreaterThan(0);
+    expect(alignments).toEqual(alignments.map(() => 'left'));
+  });
+});
+
 test.describe('portrait', () => {
   test('appears once, in the hero, with alt text and a decoded image', async ({ page }) => {
     await openPage(page, '/index.html');

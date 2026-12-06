@@ -36,16 +36,18 @@ Run the suite with `npm test`. Refresh baselines after an intentional design cha
 - Navigation: drawer opens, closes with Escape, closes on link choice, anchors land below the nav
 - Scroll reveal runs when content enters the viewport, and first-screen blocks become visible on every page without scrolling
 - Media: preview videos play while in view and pause offscreen; the blog promo ships a poster frame
+- Article subpage (`post-cr-academic.html`): text is centre-aligned, blocks sit on the centre line, and code blocks stay left-aligned
 
 **Visual (`tests/visual.spec.js`)**: full-page baselines for all three pages at three widths, component baselines for each homepage section, and the open mobile menu. Videos are masked because their frames change.
 
 ## Result
 
-Latest run: **151 passed, 0 failed**. The 8 skipped tests are navigation checks that only apply at one viewport width.
+Latest run: **160 passed, 0 failed**. The 8 skipped tests are navigation checks that only apply at one viewport width.
 
 ## Design notes
 
 - The portrait (`assets/images/xavier_marchena_portrait.jpeg`) appears once, in the masthead hero: a full-colour, circular crop with a hairline ring and no caption. It stacks below the name below 800px and shrinks below 560px.
+- The article subpage is a centred reading column (header, body text, media, quotes, back link and footer all on the centre line; lists use inside bullets). It is scoped to `body.page-post`, so the home page and the blog index keep their left-aligned editorial layout.
 
 ## Known limitations
 
