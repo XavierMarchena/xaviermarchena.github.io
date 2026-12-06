@@ -1367,7 +1367,21 @@ p { margin: 0 0 1.5em; }
 
 .page-post .blog-post {
   margin: 0 auto;
+  /* Justified body text, as usual in web articles; the last line of each
+     paragraph still starts at the left margin. */
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Headings stay centred over the justified body text. */
+.page-post .blog-post h2,
+.page-post .blog-post h3 {
   text-align: center;
+}
+
+.page-post .blog-post code {
+  /* Inline code breaks on demand instead of being hyphenated. */
+  hyphens: none;
 }
 
 .page-post .blog-post ul,

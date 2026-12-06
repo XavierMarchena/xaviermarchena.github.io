@@ -146,22 +146,26 @@ test.describe('article centering', () => {
     await openPage(page, '/post-cr-academic.html');
   });
 
-  test('article text is centre-aligned', async ({ page }) => {
+  test('article body text is justified and headings stay centred', async ({ page }) => {
     const offenders = await page.evaluate(() => {
-      const selectors = [
-        '.section-head__index',
-        '.section-head h1',
-        '.blog-post p',
-        '.blog-post h2',
-        '.blog-post li',
-        '.blog-post blockquote',
-        '.blog-post__back',
-        '.footer-flourish',
+      const check = (selectors, expected) =>
+        selectors.filter((sel) => {
+          const el = document.querySelector(sel);
+          return !el || getComputedStyle(el).textAlign !== expected;
+        });
+      return [
+        ...check(['.blog-post p', '.blog-post li', '.blog-post blockquote'], 'justify'),
+        ...check(
+          [
+            '.section-head__index',
+            '.section-head h1',
+            '.blog-post h2',
+            '.blog-post__back',
+            '.footer-flourish',
+          ],
+          'center'
+        ),
       ];
-      return selectors.filter((sel) => {
-        const el = document.querySelector(sel);
-        return !el || getComputedStyle(el).textAlign !== 'center';
-      });
     });
     expect(offenders).toEqual([]);
   });
