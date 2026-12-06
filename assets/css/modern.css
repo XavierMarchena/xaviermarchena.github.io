@@ -1373,10 +1373,11 @@ p { margin: 0 0 1.5em; }
   hyphens: auto;
 }
 
-/* Headings stay centred over the justified body text. */
+/* Section headings align to the left edge of the column over the justified
+   body text; only the page title in the header stays centred. */
 .page-post .blog-post h2,
 .page-post .blog-post h3 {
-  text-align: center;
+  text-align: left;
 }
 
 .page-post .blog-post code {

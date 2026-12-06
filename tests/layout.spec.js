@@ -146,7 +146,7 @@ test.describe('article centering', () => {
     await openPage(page, '/post-cr-academic.html');
   });
 
-  test('article body text is justified and headings stay centred', async ({ page }) => {
+  test('article body text is justified, headings are left-aligned', async ({ page }) => {
     const offenders = await page.evaluate(() => {
       const check = (selectors, expected) =>
         selectors.filter((sel) => {
@@ -155,14 +155,9 @@ test.describe('article centering', () => {
         });
       return [
         ...check(['.blog-post p', '.blog-post li', '.blog-post blockquote'], 'justify'),
+        ...check(['.blog-post h2'], 'left'),
         ...check(
-          [
-            '.section-head__index',
-            '.section-head h1',
-            '.blog-post h2',
-            '.blog-post__back',
-            '.footer-flourish',
-          ],
+          ['.section-head__index', '.section-head h1', '.blog-post__back', '.footer-flourish'],
           'center'
         ),
       ];
